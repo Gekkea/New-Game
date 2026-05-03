@@ -1,0 +1,227 @@
+{
+  "intro": {
+    "location": "Sisli Orman",
+    "speaker": "Anlatıcı",
+    "text": "Sisli bir ormanda uyanıyorsun.\nDalların arasından ay ışığı sızıyor.\n\nUzakta bir çan sesi var.\nBu bir çağrı mı... yoksa uyarı mı?",
+    "bg": "forest.png",
+    "music": "forest.ogg",
+    "choices": [
+      {"text": "Ayağa kalk ve yürümeye başla", "to": "map"}
+    ]
+  },
+
+  "map": {
+    "location": "Yol Ayrımı",
+    "speaker": "Anlatıcı",
+    "text": "Dört yol var.\n\nKuzey: Harabeler\nDoğu: Bataklık\nGüney: Liman Kasabası\nBatı: Dağ Geçidi\n\nNereye gideceksin?",
+    "bg": "forest.png",
+    "choices": [
+      {"text": "Kuzeye git (Harabeler)", "to": "ruins_gate"},
+      {"text": "Doğuya git (Bataklık)", "to": "swamp_entry"},
+      {"text": "Güneye git (Liman)", "to": "harbor_entry"},
+      {"text": "Batıya git (Dağlar)", "to": "mountain_pass"},
+      {"text": "Envanter", "to": "__inventory__"},
+      {"text": "Görevler", "to": "__quests__"},
+      {"text": "Diyalog Log", "to": "__log__"}
+    ]
+  },
+
+  "ruins_gate": {
+    "location": "Eski Harabeler",
+    "speaker": "Anlatıcı",
+    "text": "Harabelerin kapısı karanlık.\nKapıda ejderha mührü var.\n\nİçeriden metal sürtünmesi gibi bir ses geliyor.",
+    "bg": "ruins.png",
+    "choices": [
+      {
+        "text": "Kapıyı zorla aç",
+        "to": "battle_skeleton",
+        "effects": [{"type": "quest_add", "quest": "Harabelerin sırrını çöz"}]
+      },
+      {"text": "Geri dön", "to": "map"}
+    ]
+  },
+
+  "battle_skeleton": {
+    "special": "battle",
+    "enemy": {"name": "İskelet Muhafız", "hp": 10, "attack": 3},
+    "win": "ruins_win",
+    "lose": "game_over"
+  },
+
+  "ruins_win": {
+    "location": "Harabeler",
+    "speaker": "Anlatıcı",
+    "text": "İskelet parçalanıp yere düşüyor.\n\nKapının ardında bir sandık ve eski bir yazıt var.",
+    "bg": "ruins.png",
+    "choices": [
+      {
+        "text": "Sandığı aç",
+        "to": "ruins_treasure",
+        "effects": [{"type": "stat", "key": "gold", "delta": 20}]
+      },
+      {"text": "Yazıtı oku", "to": "ruins_text"}
+    ]
+  },
+
+  "ruins_treasure": {
+    "location": "Harabeler",
+    "speaker": "Anlatıcı",
+    "text": "Sandığın içinden bir kılıç çıkıyor.\n\nKılıcın kabzasında aynı ejderha sembolü var.",
+    "bg": "ruins.png",
+    "choices": [
+      {
+        "text": "Kılıcı al",
+        "to": "map",
+        "effects": [{"type": "add_item", "item": "Harabe Kılıcı"}]
+      }
+    ]
+  },
+
+  "ruins_text": {
+    "location": "Harabeler",
+    "speaker": "Codex",
+    "text": "\"Bu sadece başlangıç.\" diye fısıldıyor bir ses.\n\"Gerçek hazine bataklığın kalbinde.\"",
+    "bg": "ruins.png",
+    "choices": [
+      {"text": "Bataklığa git", "to": "swamp_entry"},
+      {"text": "Harabelerden çık", "to": "map"}
+    ]
+  },
+
+  "swamp_entry": {
+    "location": "Bataklık",
+    "speaker": "Anlatıcı",
+    "text": "Bataklık çürüme kokuyor.\nSu siyah ve ağır.\n\nUzakta parlayan bir ışık görüyorsun.",
+    "bg": "swamp.png",
+    "choices": [
+      {"text": "Işığa yaklaş", "to": "swamp_light"},
+      {"text": "Geri dön", "to": "map"}
+    ]
+  },
+
+  "swamp_light": {
+    "location": "Bataklık Kalbi",
+    "speaker": "Anlatıcı",
+    "text": "Işığın kaynağı bir muska.\nAma etrafında kemikler var.\n\nÇamurun içinden bir yaratık yükseliyor.",
+    "bg": "swamp.png",
+    "choices": [
+      {"text": "Savaş!", "to": "battle_swampbeast"},
+      {"text": "Kaç!", "to": "map"}
+    ]
+  },
+
+  "battle_swampbeast": {
+    "special": "battle",
+    "enemy": {"name": "Bataklık Canavarı", "hp": 14, "attack": 4},
+    "win": "swamp_win",
+    "lose": "game_over"
+  },
+
+  "swamp_win": {
+    "location": "Bataklık Kalbi",
+    "speaker": "Anlatıcı",
+    "text": "Canavar yere düşüyor.\n\nMuskayı alıyorsun. Elinde sıcak bir güç hissediyorsun.",
+    "bg": "swamp.png",
+    "choices": [
+      {
+        "text": "Muskayı al",
+        "to": "map",
+        "effects": [{"type": "add_item", "item": "Ejderha Muskası"}]
+      }
+    ]
+  },
+
+  "harbor_entry": {
+    "location": "Liman Kasabası",
+    "speaker": "Anlatıcı",
+    "text": "Deniz kokusu burnunu yakıyor.\nİskelede kavga eden adamlar var.\n\nBir lonca binası dikkatini çekiyor.",
+    "bg": "harbor.png",
+    "choices": [
+      {"text": "Lonca binasına gir", "to": "guild_hall"},
+      {"text": "Han'a git", "to": "tavern"},
+      {"text": "Geri dön", "to": "map"}
+    ]
+  },
+
+  "guild_hall": {
+    "location": "Liman Loncası",
+    "speaker": "Lonca Ustası",
+    "text": "\"Bir iş mi arıyorsun?\"\n\"Dağ geçidinde haydutlar var.\"",
+    "bg": "harbor.png",
+    "choices": [
+      {
+        "text": "Görevi kabul et",
+        "to": "mountain_pass",
+        "effects": [{"type": "quest_add", "quest": "Haydutları durdur"}]
+      },
+      {"text": "Reddet", "to": "harbor_entry"}
+    ]
+  },
+
+  "tavern": {
+    "location": "Denizkurdu Hanı",
+    "speaker": "Anlatıcı",
+    "text": "Han kalabalık.\nBir masada yaşlı bir denizci oturuyor.\n\nSana bakıyor.",
+    "bg": "harbor.png",
+    "choices": [
+      {"text": "Denizciyle konuş", "to": "old_sailor"},
+      {"text": "Geri dön", "to": "harbor_entry"}
+    ]
+  },
+
+  "old_sailor": {
+    "location": "Denizkurdu Hanı",
+    "speaker": "Yaşlı Denizci",
+    "text": "\"Harabeler açıldıysa... kötü haber.\" diyor.\n\"Orada uyanan şeyler vardır.\"",
+    "bg": "harbor.png",
+    "choices": [
+      {"text": "Teşekkür et", "to": "harbor_entry"}
+    ]
+  },
+
+  "mountain_pass": {
+    "location": "Dağ Geçidi",
+    "speaker": "Anlatıcı",
+    "text": "Dağ geçidi soğuk.\nRüzgâr bıçak gibi.\n\nBir haydut kampı görüyorsun.",
+    "bg": "forest.png",
+    "choices": [
+      {"text": "Kampa yaklaş", "to": "battle_bandits"},
+      {"text": "Geri dön", "to": "map"}
+    ]
+  },
+
+  "battle_bandits": {
+    "special": "battle",
+    "enemy": {"name": "Haydut Lideri", "hp": 12, "attack": 4},
+    "win": "bandit_win",
+    "lose": "game_over"
+  },
+
+  "bandit_win": {
+    "location": "Dağ Geçidi",
+    "speaker": "Anlatıcı",
+    "text": "Haydut lideri düşüyor.\nSandık açılıyor.\n\nAltın ve bir anahtar buluyorsun.",
+    "bg": "forest.png",
+    "choices": [
+      {
+        "text": "Ödülü al",
+        "to": "map",
+        "effects": [
+          {"type": "stat", "key": "gold", "delta": 30},
+          {"type": "add_item", "item": "Harabe Anahtarı"},
+          {"type": "quest_done", "quest": "Haydutları durdur"}
+        ]
+      }
+    ]
+  },
+
+  "game_over": {
+    "location": "Karanlık",
+    "speaker": "Anlatıcı",
+    "text": "Gözlerin kapanıyor.\n\nMacera burada bitti.",
+    "bg": "forest.png",
+    "choices": [
+      {"text": "Ana Menü", "to": "menu"}
+    ]
+  }
+}
